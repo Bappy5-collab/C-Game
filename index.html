@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Racing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen">
+            <h1>🚗 CAR RACING GAME 🏁</h1>
+            <p>Steering: Mouse OR Arrow Keys (← →) OR A/D Keys</p>
+            <p>Arrow Keys: ↑ Gear Up | ↓ Gear Down</p>
+            <p>Avoid the enemy cars!</p>
+            <button id="startBtn" class="btn">START GAME</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen hidden">
+            <canvas id="gameCanvas"></canvas>
+            <div class="hud">
+                <div class="score">Score: <span id="scoreValue">0</span></div>
+                <div class="speed">Speed: <span id="speedValue">0</span> km/h</div>
+                <div class="gear">Gear: <span id="gearValue">1</span></div>
+            </div>
+            <div class="controls-hint">
+                <p>← → Steer | ↑ ↓ Gear</p>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen hidden">
+            <h1>GAME OVER</h1>
+            <div class="final-score">Final Score: <span id="finalScore">0</span></div>
+            <div class="high-score">High Score: <span id="highScore">0</span></div>
+            <button id="restartBtn" class="btn">RESTART GAME</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
