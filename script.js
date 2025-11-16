@@ -157,22 +157,132 @@ function initGame() {
         }
     });
     
-    // Touch Support for Mobile
-    canvas.addEventListener('touchmove', (e) => {
+    // Touch Support for Mobile (alternative touch steering on canvas)
+    canvas.addEventListener('touchstart', (e) => {
         if (gameState.isRunning && canvas) {
             e.preventDefault();
-            const rect = canvas.getBoundingClientRect();
-            const touchX = e.touches[0].clientX - rect.left;
-            const roadLeft = (canvas.width - CONFIG.roadWidth) / 2;
-            const roadRight = roadLeft + CONFIG.roadWidth;
-            const clampedX = Math.max(roadLeft + playerCar.width / 2, Math.min(roadRight - playerCar.width / 2, touchX));
-            playerCar.targetX = clampedX - playerCar.width / 2;
+            handleCanvasTouch(e);
         }
     }, { passive: false });
     
-    // Keyboard Controls
-    window.addEventListener('keydown', handleKeyPress);
-    window.addEventListener('keyup', handleKeyRelease);
+    canvas.addEventListener('touchmove', (e) => {
+        if (gameState.isRunning && canvas) {
+            e.preventDefault();
+            handleCanvasTouch(e);
+        }
+    }, { passive: false });
+    
+    canvas.addEventListener('touchend', (e) => {
+        if (gameState.isRunning && canvas) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+}
+
+// Handle Canvas Touch (alternative steering method)
+function handleCanvasTouch(e) {
+    if (!canvas || !e.touches || e.touches.length === 0) return;
+    const rect = canvas.getBoundingClientRect();
+    const touchX = e.touches[0].clientX - rect.left;
+    const touchY = e.touches[0].clientY - rect.top;
+    
+    // Only use touch steering if touch is in the upper 70% of canvas (avoid button area)
+    if (touchY < canvas.height * 0.7) {
+        const roadLeft = (canvas.width - CONFIG.roadWidth) / 2;
+        const roadRight = roadLeft + CONFIG.roadWidth;
+        const clampedX = Math.max(roadLeft + playerCar.width / 2, Math.min(roadRight - playerCar.width / 2, touchX));
+        playerCar.targetX = clampedX - playerCar.width / 2;
+    }
+}
+
+// Setup Mobile On-Screen Controls
+function setupMobileControls() {
+    const btnLeft = document.getElementById('btnLeft');
+    const btnRight = document.getElementById('btnRight');
+    const btnGearUp = document.getElementById('btnGearUp');
+    const btnGearDown = document.getElementById('btnGearDown');
+    
+    if (!btnLeft || !btnRight || !btnGearUp || !btnGearDown) return;
+    
+    // Left button
+    btnLeft.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        keys.left = true;
+        btnLeft.classList.add('active');
+    });
+    btnLeft.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        keys.left = false;
+        btnLeft.classList.remove('active');
+    });
+    btnLeft.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        keys.left = true;
+        btnLeft.classList.add('active');
+    });
+    btnLeft.addEventListener('mouseup', (e) => {
+        e.preventDefault();
+        keys.left = false;
+        btnLeft.classList.remove('active');
+    });
+    btnLeft.addEventListener('mouseleave', () => {
+        keys.left = false;
+        btnLeft.classList.remove('active');
+    });
+    
+    // Right button
+    btnRight.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        keys.right = true;
+        btnRight.classList.add('active');
+    });
+    btnRight.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        keys.right = false;
+        btnRight.classList.remove('active');
+    });
+    btnRight.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        keys.right = true;
+        btnRight.classList.add('active');
+    });
+    btnRight.addEventListener('mouseup', (e) => {
+        e.preventDefault();
+        keys.right = false;
+        btnRight.classList.remove('active');
+    });
+    btnRight.addEventListener('mouseleave', () => {
+        keys.right = false;
+        btnRight.classList.remove('active');
+    });
+    
+    // Gear Up button
+    btnGearUp.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        shiftGearUp();
+        btnGearUp.classList.add('active');
+        setTimeout(() => btnGearUp.classList.remove('active'), 150);
+    });
+    btnGearUp.addEventListener('click', (e) => {
+        e.preventDefault();
+        shiftGearUp();
+        btnGearUp.classList.add('active');
+        setTimeout(() => btnGearUp.classList.remove('active'), 150);
+    });
+    
+    // Gear Down button
+    btnGearDown.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        shiftGearDown();
+        btnGearDown.classList.add('active');
+        setTimeout(() => btnGearDown.classList.remove('active'), 150);
+    });
+    btnGearDown.addEventListener('click', (e) => {
+        e.preventDefault();
+        shiftGearDown();
+        btnGearDown.classList.add('active');
+        setTimeout(() => btnGearDown.classList.remove('active'), 150);
+    });
 }
 
 // Handle Keyboard Input

@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Car Racing Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,8 +13,10 @@
         <!-- Start Screen -->
         <div id="startScreen" class="screen">
             <h1>🚗 CAR RACING GAME 🏁</h1>
-            <p>Steering: Mouse OR Arrow Keys (← →) OR A/D Keys</p>
-            <p>Arrow Keys: ↑ Gear Up | ↓ Gear Down</p>
+            <p class="desktop-only">Steering: Mouse OR Arrow Keys (← →) OR A/D Keys</p>
+            <p class="desktop-only">Arrow Keys: ↑ Gear Up | ↓ Gear Down</p>
+            <p class="mobile-only">Touch the screen to steer</p>
+            <p class="mobile-only">Use buttons at bottom to control</p>
             <p>Avoid the enemy cars!</p>
             <button id="startBtn" class="btn">START GAME</button>
         </div>
@@ -25,8 +29,20 @@
                 <div class="speed">Speed: <span id="speedValue">0</span> km/h</div>
                 <div class="gear">Gear: <span id="gearValue">1</span></div>
             </div>
-            <div class="controls-hint">
+            <div class="controls-hint desktop-only">
                 <p>← → Steer | ↑ ↓ Gear</p>
+            </div>
+            
+            <!-- Mobile On-Screen Controls -->
+            <div class="mobile-controls">
+                <div class="steering-controls">
+                    <button id="btnLeft" class="control-btn steering-btn">←</button>
+                    <button id="btnRight" class="control-btn steering-btn">→</button>
+                </div>
+                <div class="gear-controls">
+                    <button id="btnGearUp" class="control-btn gear-btn">↑</button>
+                    <button id="btnGearDown" class="control-btn gear-btn">↓</button>
+                </div>
             </div>
         </div>
 
